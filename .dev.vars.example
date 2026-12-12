@@ -1,0 +1,18 @@
+# Mẫu biến bí mật khi chạy trên máy (Wrangler đọc file .dev.vars). Không commit .dev.vars.
+# Trên Cloudflare: `wrangler secret put <TÊN>`.
+
+# Khóa gọi Claude API (bắt buộc)
+ANTHROPIC_API_KEY=
+# Mật khẩu đăng nhập dùng chung (người dùng tự chọn vai trò khi duyệt)
+DEMO_PASSWORD=
+# Hai chuỗi ngẫu nhiên dài: openssl rand -base64 32
+SESSION_SECRET=
+IP_SALT=
+
+# Tùy chọn: để trống thì hệ thống đăng mô phỏng (không gửi gì ra Facebook, Pinterest)
+# Facebook Page: id và token dài hạn của Page (quyền pages_manage_posts, pages_read_engagement, read_insights)
+FB_PAGE_ID=
+FB_PAGE_TOKEN=
+# Pinterest: token và id bảng ghim (API v5)
+PINTEREST_TOKEN=
+PINTEREST_BOARD_ID=

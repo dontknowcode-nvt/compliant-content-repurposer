@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Sơ đồ quy trình</title>
+<style>
+body{margin:0;background:#fff;font:15px/1.35 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1d2420}
+.wrap{width:1360px;padding:24px 28px}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:#5d6b64;font-size:13px;margin-bottom:18px}
+.lanes{display:grid;grid-template-columns:130px 1fr;row-gap:10px}
+.lane-name{font-weight:700;font-size:13px;display:flex;align-items:center;padding-left:6px;border-left:4px solid var(--c)}
+.lane{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;align-items:stretch;background:var(--bg);border-radius:10px;padding:10px;min-height:84px}
+.box{background:#fff;border:1.5px solid var(--c);border-radius:9px;padding:8px 9px;font-size:13px;position:relative}
+.box b{display:block;font-size:13.5px;margin-bottom:2px}
+.box small{color:#5d6b64;font-size:11.5px;display:block}
+.num{position:absolute;top:-9px;left:-9px;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.gate{border-style:dashed}
+.legend{display:flex;gap:18px;margin-top:16px;font-size:12.5px;color:#5d6b64;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.note{margin-top:12px;font-size:12.5px;color:#5d6b64}
+.sys{--c:#195e4a;--bg:#eef5f2}.ai{--c:#6b4bb3;--bg:#f3effb}.ppl{--c:#b06a00;--bg:#fdf5e7}.ch{--c:#1f5fbf;--bg:#edf3fc}
+.span2{grid-column:span 2}
+</style></head><body><div class="wrap">
+<h1>Quy trình Website → Facebook, Pinterest có kiểm tuân thủ và người duyệt</h1>
+<div class="sub">Mỗi ô đánh số theo thứ tự. Ô viền đứt là điểm chặn: chưa qua thì không đi tiếp.</div>
+<div class="lanes">
+  <div class="lane-name sys">Robot<br>(tự động)</div>
+  <div class="lane sys">
+    <div class="box"><span class="num">1</span><b>Lấy bài nguồn</b><small>Bài mẫu, hoặc RSS và API WordPress của website bạn; làm mới mỗi giờ</small></div>
+    <div></div>
+    <div class="box gate"><span class="num">3</span><b>Kiểm quy tắc cố định</b><small>Từ cấm, câu khuyến cáo, cụm "Thực phẩm BVSK", độ dài, không tự chèn link</small></div>
+    <div></div><div></div>
+    <div class="box gate"><span class="num">7</span><b>Khóa nội dung</b><small>Duyệt gắn mã băm; sửa một chữ là phải duyệt lại</small></div>
+    <div class="box gate"><span class="num">9</span><b>Robot đăng</b><small>Cron mỗi phút; kiểm lại mã băm; dừng khẩn chặn mọi lịch; thiếu token thì đăng mô phỏng</small></div>
+    <div class="box"><span class="num">11</span><b>Báo cáo</b><small>Thời gian, tỷ lệ qua kiểm, tỷ lệ "đạt", chi phí, tương tác</small></div>
+  </div>
+  <div class="lane-name ai">Claude</div>
+  <div class="lane ai">
+    <div></div>
+    <div class="box"><span class="num">2</span><b>Soạn 3 phiên bản</b><small>Kể chuyện / Điểm tin / Hỏi–đáp; bài FB + tiêu đề, mô tả, mô tả ảnh Pinterest</small></div>
+    <div></div>
+    <div class="box gate"><span class="num">4</span><b>Đối chiếu bài gốc</b><small>Từng khẳng định phải có câu căn cứ; thiếu là chặn</small></div>
+    <div></div><div></div><div></div><div></div>
+  </div>
+  <div class="lane-name ppl">Con người</div>
+  <div class="lane ppl">
+    <div></div><div></div><div></div><div></div>
+    <div class="box"><span class="num">5</span><b>Marketing chọn, sửa</b><small>Chấm "đạt / chưa đạt" kèm lý do</small></div>
+    <div class="box gate"><span class="num">6</span><b>Duyệt</b><small>Nhắc sản phẩm, công dụng: Pháp chế. Sự kiện, tin: Marketing</small></div>
+    <div class="box"><span class="num">8</span><b>Đặt lịch</b><small>Đăng ngay / khung giờ kế tiếp / giờ tự chọn</small></div>
+    <div class="box"><span class="num">12</span><b>Tinh chỉnh hằng tuần</b><small>Đổi giọng, bài mẫu, từ cấm trên trang Cài đặt</small></div>
+  </div>
+  <div class="lane-name ch">Kênh</div>
+  <div class="lane ch">
+    <div></div><div></div><div></div><div></div><div></div><div></div>
+    <div class="box"><span class="num">10</span><b>Facebook Page, Pinterest</b><small>Link bài gốc gắn UTM để đo lượt về web</small></div>
+    <div></div>
+  </div>
+</div>
+<div class="legend"><span class="sys">Robot (quy tắc, lịch, không dùng AI)</span><span class="ai">Claude (viết và tự kiểm)</span><span class="ppl">Con người quyết định</span><span class="ch">Kênh mạng xã hội</span></div>
+<div class="note">Vòng cải tiến: góp ý ở bước 5 và số liệu ở bước 11 → bước 12 → áp dụng cho lần soạn sau (bước 2). Lỗi ở bước 3 hoặc 4 → quay lại bước 5 để sửa hoặc chọn phiên bản khác.</div>
+</div></body></html>

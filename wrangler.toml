@@ -1,0 +1,47 @@
+# Cấu hình Cloudflare Worker cho Compliant Content Repurposer.
+# Bí mật KHÔNG để ở đây: trên máy đọc từ .dev.vars, trên Cloudflare đặt bằng `wrangler secret put`.
+
+name = "compliant-content-repurposer"
+main = "src/worker/index.ts"
+compatibility_date = "2026-11-01"
+
+workers_dev = true
+preview_urls = false
+
+[assets]
+directory = "./src/public"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "compliant-content-repurposer-db"
+# Điền mã database của bạn (lấy từ `wrangler d1 create`). Chạy trên máy không cần điền.
+database_id = ""
+migrations_dir = "src/worker/db/migrations"
+
+# Robot đăng bài chạy mỗi phút để bài chọn "Đăng ngay" lên trong khoảng 1 phút; làm mới bài nguồn tối đa mỗi giờ.
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+# Tên thương hiệu dùng trong câu lệnh viết bài và giao diện.
+BRAND_NAME = "Example Brand"
+MODEL = "claude-opus-5-5"
+COMPOSE_PER_DAY = 30
+USD_VND = 26000
+SESSION_HOURS = 12
+LOGIN_MAX_FAILS = 5
+LOGIN_LOCK_MIN = 15
+FB_GRAPH_VERSION = "v25.0"
+# Nguồn bài: "sample" (8 bài mẫu có sẵn) hoặc "wordpress" (đọc RSS + WordPress REST của SOURCE_SITE_URL).
+SOURCE_MODE = "sample"
+SOURCE_SITE_URL = ""
+# Mã chuyên mục WordPress dùng làm kho bài cũ; để trống thì chỉ đọc bài mới từ RSS.
+SOURCE_ARCHIVE_CATEGORY = ""
+# Địa chỉ fanpage của bạn (tùy chọn, hiện thành nút trên trang đầu).
+FB_PAGE_URL = ""
+# Pinterest: api-sandbox.pinterest.com (quyền Trial) hoặc api.pinterest.com (quyền Standard, ghim công khai).
+PINTEREST_API_BASE = "https://api-sandbox.pinterest.com"
+PINTEREST_BOARD_URL = ""
+# Dòng ghi chú tùy chọn, thêm vào cuối mỗi bài Facebook khi đăng thật.
+DEMO_FOOTER = ""

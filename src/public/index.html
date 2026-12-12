@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compliant Content Repurposer</title>
+  <meta name="description" content="Chuyển bài website thành bài Facebook, Pinterest bằng Claude, kiểm tuân thủ hai lớp, người duyệt theo vai, đăng theo lịch.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23195e4a'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='Arial'>CR</text></svg>">
+  <link rel="stylesheet" href="/app.css?v=2">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#/"><span class="logo">CR</span><span>Compliant Content Repurposer<small>Website → Facebook, Pinterest</small></span></a>
+    <nav id="nav">
+      <a href="#/">Bắt đầu</a>
+      <a href="#/sources">Bài nguồn</a>
+      <a href="#/jobs">Bài đang xử lý</a>
+      <a href="#/report">Báo cáo</a>
+      <a href="#/settings">Cài đặt</a>
+    </nav>
+    <div class="top-right">
+      <span id="usage" class="usage" title="Giới hạn soạn mỗi ngày của cả hệ thống"></span>
+      <button id="killBtn" class="btn btn-kill" hidden>Dừng khẩn</button>
+      <button id="loginBtn" class="btn btn-ghost">Đăng nhập</button>
+    </div>
+  </header>
+  <div id="killBanner" class="kill-banner" hidden>⛔ Đang <strong>dừng khẩn</strong>: robot không đăng bài nào cho đến khi tắt. Các lịch đăng vẫn được giữ nguyên.</div>
+  <main id="app" class="wrap"><p class="muted">Đang tải…</p></main>
+  <footer class="foot wrap">
+    Mã nguồn mở (MIT), chạy trên Cloudflare Workers với Claude. Nội dung do AI soạn luôn qua người duyệt trước khi đăng; hệ thống không phải tư vấn pháp lý.
+    <a href="#/about">Cách hoạt động</a> · <a href="/privacy.html">Chính sách riêng tư (mẫu)</a>
+  </footer>
+
+  <dialog id="loginDlg" class="dlg">
+    <form id="loginForm">
+      <h3>Đăng nhập để thao tác</h3>
+      <p class="muted">Ai cũng xem được. Soạn, sửa, duyệt, đặt lịch cần mật khẩu (biến DEMO_PASSWORD của bạn).</p>
+      <label>Tên của bạn (ghi vào nhật ký duyệt)<input name="name" required maxlength="60" placeholder="Ví dụ: Lan – Marketing"></label>
+      <label>Mật khẩu<input name="password" type="password" required autocomplete="current-password"></label>
+      <p id="loginErr" class="err"></p>
+      <div class="row end"><button type="button" id="loginCancel" class="btn btn-ghost">Đóng</button><button type="submit" id="loginSubmit" class="btn btn-primary">Đăng nhập</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="busyDlg" class="dlg busy">
+    <div class="spinner"></div>
+    <h3 id="busyTitle">Đang xử lý…</h3>
+    <ol id="busySteps" class="busy-steps"></ol>
+    <p class="muted small" id="busyNote"></p>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/app.js?v=3" type="module"></script>
+</body>
+</html>
